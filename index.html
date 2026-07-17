@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECO211 Macroeconomics UiTM - Kuiz Interaktif</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    /* UiTM Official Palette Colors as variables */
+    :root {
+      --uitm-purple: #3c005a;
+      --uitm-purple-light: #52007a;
+      --uitm-gold: #d4af37;
+      --uitm-gold-dark: #b19028;
+    }
+
+    .bg-uitm-purple { background-color: var(--uitm-purple); }
+    .bg-uitm-purple-light { background-color: var(--uitm-purple-light); }
+    .text-uitm-purple { color: var(--uitm-purple); }
+    .border-uitm-purple { border-color: var(--uitm-purple); }
+    .bg-uitm-gold { background-color: var(--uitm-gold); }
+    .text-uitm-gold { color: var(--uitm-gold); }
+    .border-uitm-gold { border-color: var(--uitm-gold); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c7d2fe;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--uitm-purple);
+    }
+
+    /* Certificate Decorative Borders */
+    .certificate-border {
+      border: 15px double var(--uitm-gold);
+      background-image: radial-gradient(circle, #ffffff 70%, #fbf9f4 100%);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800 flex flex-col justify-between">
+
+  <!-- Header Section -->
+  <header class="bg-uitm-purple text-white shadow-lg py-4 px-6 sticky top-0 z-40 transition-all">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <!-- Title & Crest Emblem -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-inner">
+          <svg class="w-8 h-8 text-uitm-purple" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-wide">ECO211 MACROECONOMICS</h1>
+          <p class="text-xs text-amber-300 font-semibold tracking-wider">UNIVERSITI TEKNOLOGI MARA</p>
+        </div>
+      </div>
+
+      <!-- Controls & Countdown Timer -->
+      <div class="flex items-center gap-4 flex-wrap justify-center">
+        <!-- Audio Toggle Button -->
+        <button id="btn-audio-toggle" onclick="toggleAudio()" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-900 border border-purple-700 text-sm font-medium hover:bg-purple-800 transition">
+          <span id="audio-icon">🔊</span>
+          <span id="audio-status-text">Muzik Aktif</span>
+        </button>
+
+        <!-- Timer Card -->
+        <div id="timer-box" class="flex items-center gap-3 bg-white text-slate-900 px-4 py-1.5 rounded-full shadow-inner font-mono text-lg font-bold border-2 border-amber-400">
+          <span class="text-sm text-slate-500 font-sans font-bold uppercase">Masa:</span>
+          <span id="timer-display">60:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+    <!-- START SCREEN (Overlay/Intro Card) -->
+    <section id="start-screen" class="col-span-1 lg:col-span-4 bg-white rounded-2xl shadow-xl border border-slate-200 p-6 md:p-12 text-center max-w-3xl mx-auto my-auto flex flex-col items-center gap-6">
+      <div class="w-24 h-24 bg-purple-100 rounded-full flex items-center justify-center text-uitm-purple shadow-md">
+        <!-- SVG Book Icon -->
+        <svg class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-3xl font-extrabold text-slate-900">Kuiz Persediaan Akhir ECO211</h2>
+        <p class="text-uitm-purple font-semibold">Julai 2023 • Part A (40 Soalan Objektif)</p>
+        <p class="text-sm text-slate-500 max-w-lg mx-auto">
+          Uji kefahaman anda tentang teori makroekonomi, pengiraan KDNK, dasar fiskal & kewangan, perdagangan antarabangsa, dan ekonomi Islam berdasarkan silibus rasmi UiTM.
+        </p>
+      </div>
+
+      <!-- Instructions Box -->
+      <div class="bg-amber-50 rounded-xl p-4 text-left border border-amber-200 w-full text-sm space-y-2">
+        <h4 class="font-bold text-amber-800 flex items-center gap-2">
+          <span>📝</span> Panduan Peperiksaan:
+        </h4>
+        <ul class="list-disc list-inside space-y-1 text-slate-700">
+          <li><strong>40 soalan objektif</strong> beraneka pilihan (A, B, C, D).</li>
+          <li>Tempoh masa peperiksaan simulasi adalah <strong>1 Jam (60 Minit)</strong>.</li>
+          <li>Anda boleh menandakan (Flag) soalan untuk disemak semula kemudian.</li>
+          <li>Muzik meditasi tenang akan menemani anda sepanjang kuiz (boleh dilaraskan).</li>
+        </ul>
+      </div>
+
+      <!-- Candidate Name Input -->
+      <div class="w-full max-w-md space-y-2 text-left">
+        <label for="candidate-name-input" class="block text-sm font-bold text-slate-700">Masukkan Nama Anda (Untuk Sijil):</label>
+        <input type="text" id="candidate-name-input" placeholder="Nama Penuh Anda" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-purple-600 transition font-medium">
+      </div>
+
+      <!-- Start Button -->
+      <button onclick="startQuiz()" class="w-full max-w-md bg-uitm-purple hover:bg-uitm-purple-light text-white font-bold py-4 px-8 rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition duration-150 text-lg flex items-center justify-center gap-3">
+        <span>Mulakan Kuiz Sekarang</span>
+        <span>⚡</span>
+      </button>
+    </section>
+
+    <!-- QUIZ INTERACTIVE AREA -->
+    <section id="quiz-area" class="hidden col-span-1 lg:col-span-3 space-y-6">
+      
+      <!-- Current Status & Progress bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col gap-3">
+        <div class="flex justify-between items-center text-sm">
+          <span class="font-bold text-slate-500">KEMAJUAN KUIZ</span>
+          <span class="font-mono font-bold text-uitm-purple" id="progress-text">Soalan 1 daripada 40</span>
+        </div>
+        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+          <div id="progress-bar" class="bg-uitm-purple h-full transition-all duration-300" style="width: 2.5%"></div>
+        </div>
+      </div>
+
+      <!-- Active Question Container -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 space-y-6">
+        
+        <!-- Question Header and Flag Flag Toggle -->
+        <div class="flex justify-between items-start gap-4">
+          <span id="question-badge" class="bg-purple-100 text-uitm-purple text-xs font-extrabold px-3 py-1 rounded-full tracking-wider uppercase">SOALAN 1</span>
+          
+          <button id="btn-flag" onclick="toggleFlag()" class="flex items-center gap-1.5 text-sm font-semibold px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-600 transition">
+            <span id="flag-icon" class="text-slate-400">🏳️</span>
+            <span id="flag-text">Tanda untuk Semak</span>
+          </button>
+        </div>
+
+        <!-- Question text -->
+        <h3 id="question-text" class="text-lg md:text-xl font-bold text-slate-900 leading-relaxed">
+          Macroeconomics theory studies the following except...
+        </h3>
+
+        <!-- Options list -->
+        <div id="options-container" class="grid grid-cols-1 gap-3.5">
+          <!-- Dynamically generated buttons go here -->
+        </div>
+
+      </div>
+
+      <!-- Bottom Navigation Buttons -->
+      <div class="flex justify-between items-center gap-4">
+        <button id="btn-prev" onclick="prevQuestion()" class="flex-1 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold py-3.5 px-6 rounded-xl transition shadow-sm flex items-center justify-center gap-2">
+          <span>⬅️</span> Kembali
+        </button>
+        
+        <button id="btn-next" onclick="nextQuestion()" class="flex-1 bg-uitm-purple text-white hover:bg-uitm-purple-light font-bold py-3.5 px-6 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+          Seterusnya <span>➡️</span>
+        </button>
+
+        <button id="btn-submit-quiz" onclick="showConfirmSubmit()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl transition shadow-md flex items-center justify-center gap-2 hidden">
+          <span>✔️</span> Hantar Jawapan
+        </button>
+      </div>
+
+    </section>
+
+    <!-- SIDEBAR / NAVIGATION GRID DASHBOARD -->
+    <section id="sidebar-area" class="hidden col-span-1 bg-white rounded-2xl shadow-md border border-slate-200 p-5 space-y-6 flex flex-col justify-between">
+      <div>
+        <h4 class="font-extrabold text-slate-900 tracking-wide border-b pb-3 mb-4 flex items-center gap-2 text-sm uppercase">
+          <span>📊</span> Dashboard Grid
+        </h4>
+
+        <!-- Legend -->
+        <div class="grid grid-cols-3 gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-4">
+          <div class="flex items-center gap-1">
+            <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 block"></span>
+            <span>Belum</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="w-3 h-3 rounded bg-uitm-purple block"></span>
+            <span>Dijawab</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="w-3 h-3 rounded bg-amber-400 block"></span>
+            <span>Tanda</span>
+          </div>
+        </div>
+
+        <!-- 40 Question Grid -->
+        <div class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2" id="grid-container">
+          <!-- Grid buttons generated by JS -->
+        </div>
+      </div>
+
+      <!-- Quick Action: Submit Early -->
+      <button onclick="showConfirmSubmit()" class="w-full bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-bold py-3 px-4 rounded-xl transition text-sm flex items-center justify-center gap-2 mt-6">
+        <span>🚨</span> Tamatkan Kuiz Awal
+      </button>
+    </section>
+
+    <!-- RESULTS & REVIEW SCREEN -->
+    <section id="results-screen" class="hidden col-span-1 lg:col-span-4 space-y-8 animate-fade-in">
+      
+      <!-- Score Overview Board -->
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+        <!-- Circular/Progress score display -->
+        <div class="text-center md:border-r border-slate-100 py-4 flex flex-col items-center gap-2">
+          <span class="text-sm font-bold text-slate-400 uppercase tracking-widest">Kombinasi Markah</span>
+          <div class="w-32 h-32 rounded-full border-8 border-purple-100 flex flex-col items-center justify-center bg-purple-50">
+            <span id="final-score-num" class="text-4xl font-black text-uitm-purple">38</span>
+            <span class="text-xs font-bold text-slate-500">daripada 40</span>
+          </div>
+        </div>
+
+        <!-- Performance Grade details -->
+        <div class="text-center md:border-r border-slate-100 py-4 space-y-1">
+          <span class="text-sm font-bold text-slate-400 uppercase tracking-widest">Gred & Pencapaian</span>
+          <div class="text-5xl font-black text-amber-500" id="final-grade-text">A+</div>
+          <div class="text-lg font-bold text-slate-700" id="final-achievement-title">Sangat Cemerlang!</div>
+          <div class="text-xs text-slate-500" id="final-percent-text">Peratusan: 95%</div>
+        </div>
+
+        <!-- Congratulations & Input Name for Certificate -->
+        <div class="py-4 space-y-4">
+          <div class="space-y-1">
+            <h4 class="font-extrabold text-slate-900 text-lg">Syabas atas kejayaan anda!</h4>
+            <p class="text-sm text-slate-500">Anda boleh menyunting nama di bawah untuk dikemaskinikan terus pada sijil penghargaan anda.</p>
+          </div>
+          
+          <div class="space-y-2">
+            <label for="certificate-name-updater" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Nama Anda:</label>
+            <input type="text" id="certificate-name-updater" placeholder="Kemaskini Nama Sijil" oninput="updateCertificateName(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-purple-600 transition text-sm font-medium">
+          </div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC CERTIFICATE SECTION (NO PRINT BUTTON) -->
+      <div class="bg-white rounded-2xl shadow-xl p-4 md:p-8 flex justify-center border border-slate-200">
+        <div id="certificate" class="max-w-4xl w-full certificate-border p-6 md:p-12 text-center relative overflow-hidden select-none">
+          <!-- Background Watermark Pattern -->
+          <div class="absolute inset-0 opacity-[0.03] pointer-events-none flex items-center justify-center">
+            <svg class="w-96 h-96" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+
+          <!-- Certificate Header -->
+          <div class="space-y-2 relative z-10">
+            <h3 class="text-amber-500 font-bold tracking-widest uppercase text-xs md:text-sm">SIJIL PENGHARGAAN</h3>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-uitm-purple tracking-wide">UNIVERSITI TEKNOLOGI MARA</h2>
+            <div class="w-24 h-1 bg-amber-400 mx-auto my-3"></div>
+          </div>
+
+          <!-- Body Text -->
+          <div class="my-6 md:my-10 space-y-4 relative z-10">
+            <p class="text-slate-500 italic text-sm md:text-base">Dengan ini disahkan dan dianugerahkan kepada:</p>
+            <h1 id="certificate-name" class="text-2xl md:text-4xl font-black text-slate-900 border-b border-slate-200 pb-2 max-w-xl mx-auto uppercase tracking-wide">
+              NAMA CALON
+            </h1>
+            <p class="text-slate-600 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+              Kerana telah menamatkan ujian simulasi interaktif bagi subjek <strong class="text-uitm-purple">ECO211 - Macroeconomics (Julai 2023)</strong> secara dalam talian dengan pencapaian keputusan yang cemerlang:
+            </p>
+          </div>
+
+          <!-- Dynamic Results Box -->
+          <div class="grid grid-cols-3 gap-4 max-w-md mx-auto my-6 p-4 bg-slate-50/80 rounded-xl border border-amber-200 relative z-10">
+            <div class="text-center">
+              <span class="block text-[10px] font-bold text-slate-400 uppercase">Skor Penuh</span>
+              <span class="text-lg md:text-2xl font-black text-uitm-purple" id="cert-score">38 / 40</span>
+            </div>
+            <div class="text-center border-x border-slate-200">
+              <span class="block text-[10px] font-bold text-slate-400 uppercase">Peratus</span>
+              <span class="text-lg md:text-2xl font-black text-uitm-purple" id="cert-percent">95%</span>
+            </div>
+            <div class="text-center">
+              <span class="block text-[10px] font-bold text-slate-400 uppercase">Gred Peperiksaan</span>
+              <span class="text-lg md:text-2xl font-black text-amber-500" id="cert-grade">A+</span>
+            </div>
+          </div>
+
+          <!-- Certificate Footer Signatures -->
+          <div class="mt-8 md:mt-12 pt-6 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-6 relative z-10">
+            <div class="text-left">
+              <p class="text-[10px] text-slate-400 uppercase tracking-widest">Sistem Simulasi</p>
+              <p class="font-bold text-uitm-purple text-xs md:text-sm">UiTM ECO211 Interactive Portal</p>
+            </div>
+            
+            <!-- Golden Circle Emblem Seal -->
+            <div class="w-16 h-16 rounded-full bg-amber-400 flex items-center justify-center border-4 border-white shadow-md text-white font-extrabold text-[10px] tracking-tighter uppercase transform rotate-12">
+              ECO211 PASS
+            </div>
+
+            <div class="text-right">
+              <p class="text-[10px] text-slate-400 uppercase tracking-widest">Tarikh Dianugerahkan</p>
+              <p class="font-bold text-slate-700 text-xs md:text-sm" id="cert-date">17 Julai 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVIEW / SEMAKAN SEMULA SECTION -->
+      <div class="space-y-6">
+        <h3 class="text-2xl font-extrabold text-slate-900 border-b pb-3">📚 Semakan Semula Soalan</h3>
+        
+        <!-- Filter Bar -->
+        <div class="flex gap-2 flex-wrap">
+          <button onclick="filterReview('all')" id="btn-filter-all" class="px-4 py-2 rounded-xl text-sm font-bold bg-uitm-purple text-white transition">Semua Soalan (40)</button>
+          <button onclick="filterReview('wrong')" id="btn-filter-wrong" class="px-4 py-2 rounded-xl text-sm font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">Salah Sahaja</button>
+        </div>
+
+        <!-- Review Container -->
+        <div id="review-cards-container" class="space-y-6">
+          <!-- Review cards will be populated dynamically by JS -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Confirm/Alert Custom Modal -->
+  <div id="custom-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-6 transform scale-95 transition-transform duration-200" id="modal-container">
+      <div class="text-center space-y-2">
+        <span class="text-4xl" id="modal-icon">⚠️</span>
+        <h3 class="text-xl font-extrabold text-slate-900" id="modal-title">Hantar Jawapan?</h3>
+        <p class="text-sm text-slate-500" id="modal-body">Adakah anda bersedia untuk menamatkan kuiz ini?</p>
+      </div>
+
+      <div class="flex gap-3">
+        <button id="modal-btn-cancel" onclick="closeModal()" class="flex-1 py-3 px-4 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+          Batal
+        </button>
+        <button id="modal-btn-action" class="flex-1 py-3 px-4 rounded-xl bg-uitm-purple hover:bg-uitm-purple-light text-white font-bold text-sm transition">
+          Hantar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="bg-slate-900 text-slate-400 py-6 px-6 text-center text-xs border-t border-slate-800">
+    <div class="max-w-7xl mx-auto space-y-2">
+      <p>© 2026 Universiti Teknologi MARA (UiTM) Eco211 Exam Portal. Hak cipta terpelihara.</p>
+      <p class="text-slate-600">Direka khas untuk tujuan pembelajaran interaktif dan persediaan peperiksaan makroekonomi.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts: Quiz Logic & Questions Array -->
+  <script>
+    // Audio State Variables
+    let audioCtx = null;
+    let isMuted = false;
+    let bgTimeoutId = null;
+    let chordIdx = 0;
+
+    // Cozy Ambient Chord Progression frequencies (Triangle and Sine combination)
+    // Progression: Cmaj9 -> Am9 -> Fmaj9 -> G11
+    const chords = [
+      [130.81, 164.81, 196.00, 246.94], // C3, E3, G3, B3
+      [110.00, 130.81, 164.81, 196.00], // A2, C3, E3, G3
+      [87.31, 220.00, 130.81, 164.81],  // F2, A3, C3, E3
+      [98.00, 246.94, 146.83, 174.61]   // G2, B3, D3, F3
+    ];
+
+    // Initialize Web Audio Context
+    function initAudioContext() {
+      if (audioCtx) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      playQuietMusic();
+    }
+
+    // Schedule soft ambient music chords
+    function playQuietMusic() {
+      if (!audioCtx || isMuted) return;
+      const now = audioCtx.currentTime;
+      const activeChord = chords[chordIdx];
+      
+      activeChord.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        
+        // Very low ambient level so it's not distracting
+        gainNode.gain.setValueAtTime(0, now);
+        gainNode.gain.linearRampToValueAtTime(0.015, now + 2);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 8);
+        
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 8);
+      });
+      
+      chordIdx = (chordIdx + 1) % chords.length;
+      bgTimeoutId = setTimeout(playQuietMusic, 8000);
+    }
+
+    // Toggle Audio Setting
+    function toggleAudio() {
+      initAudioContext();
+      isMuted = !isMuted;
+      const btn = document.getElementById('btn-audio-toggle');
+      const icon = document.getElementById('audio-icon');
+      const text = document.getElementById('audio-status-text');
+      
+      if (isMuted) {
+        icon.textContent = '🔇';
+        text.textContent = 'Muzik Ditutup';
+        btn.classList.add('bg-slate-700', 'border-slate-600');
+        btn.classList.remove('bg-purple-900', 'border-purple-700');
+        if (bgTimeoutId) clearTimeout(bgTimeoutId);
+      } else {
+        icon.textContent = '🔊';
+        text.textContent = 'Muzik Aktif';
+        btn.classList.remove('bg-slate-700', 'border-slate-600');
+        btn.classList.add('bg-purple-900', 'border-purple-700');
+        playQuietMusic();
+      }
+    }
+
+    // Quick blip for selecting answer
+    function playClickSound() {
+      if (!audioCtx || isMuted) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now); // C5
+      osc.frequency.exponentialRampToValueAtTime(261.63, now + 0.12); // C4
+      gainNode.gain.setValueAtTime(0.08, now);
+      gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+      osc.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    }
+
+    // Success chord chime for final screen
+    function playSuccessChime() {
+      if (!audioCtx || isMuted) return;
+      const now = audioCtx.currentTime;
+      const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 1046.50]; // Cmaj arpeggio
+      notes.forEach((freq, index) => {
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + index * 0.08);
+        gainNode.gain.setValueAtTime(0, now + index * 0.08);
+        gainNode.gain.linearRampToValueAtTime(0.05, now + index * 0.08 + 0.02);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.08 + 0.4);
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        osc.start(now + index * 0.08);
+        osc.stop(now + index * 0.08 + 0.4);
+      });
+    }
+
+    // Questions Array (Exactly 40 items parsed and verified)
+    const questions = [
+      {
+        text: "Macroeconomics theory studies the following except",
+        options: [
+          "international sector activities",
+          "total product produced within a country in a given time period",
+          "the unemployment and inflation rate.",
+          "the type and quantity of goods to produce"
+        ],
+        correct: 3,
+        explanation: "Jenis dan kuantiti barangan yang hendak dikeluarkan adalah di bawah skop mikroekonomi (masalah asas ekonomi), manakala makroekonomi mengkaji agregat/keseluruhan ekonomi."
+      },
+      {
+        text: "Which of the following is related to macroeconomics analysis?",
+        options: [
+          "The economics activities deal with household and firm decision.",
+          "The economics studies the national income",
+          "The economics analyses the demand for supply of goods and services.",
+          "The economics studies the individual income."
+        ],
+        correct: 1,
+        explanation: "Pendapatan negara (national income) mengukur output agregat seluruh ekonomi, menjadikannya topik utama analisis makroekonomi."
+      },
+      {
+        text: "Which of the following is a macroeconomics statement?",
+        options: [
+          "The cost of production has increased when the price of petrol increases about 8.5%",
+          "PROTON profit increases every year since the companies improve the design of their new model.",
+          "The inflation rate of Malaysia is 3.6% in 2020.",
+          "The price of shrimp increases during Chinese New Year because the demand increases rapidly while supply is constant."
+        ],
+        correct: 2,
+        explanation: "Kadar inflasi negara (seperti kadar inflasi Malaysia 3.6% bagi tahun 2020) merupakan penunjuk makroekonomi kerana ia mengukur tingkat harga umum seluruh ekonomi."
+      },
+      {
+        text: "Which of the following is NOT a macroeconomic issue?",
+        options: [
+          "Unemployment.",
+          "The wages paid to lecturers.",
+          "Economic growth",
+          "National income"
+        ],
+        correct: 1,
+        explanation: "Gaji yang dibayar kepada pensyarah adalah harga buruh pasaran spesifik (analisis mikroekonomi), bukannya isu makroekonomi agregat."
+      },
+      {
+        text: "These are macroeconomics goals except",
+        options: [
+          "having zero unemployment rate.",
+          "increase in the production of good & services.",
+          "maintaining low inflation rate.",
+          "reduce inequality between higher and lower income."
+        ],
+        correct: 0,
+        explanation: "Kadar pengangguran sifar (zero unemployment) adalah mustahil kerana sentiasa wujud pengangguran geseran (frictional) dan struktur. Matlamat makroekonomi adalah mencapai guna tenaga penuh (full employment), di mana hanya pengangguran semula jadi wujud (sekitar 4%)."
+      },
+      {
+        text: "The main difference between GDP and GNP is that GDP excludes",
+        options: [
+          "net income earned abroad.",
+          "consumption of fixed capital.",
+          "transfer payment.",
+          "government purchases."
+        ],
+        correct: 0,
+        explanation: "KDNK (GDP) mengukur output di dalam sempadan negara tanpa mengira pemilikan faktor, manakala KPN (GNP) termasuk pendapatan faktor bersih dari luar negara. Oleh itu, GDP mengecualikan pendapatan bersih luar negara."
+      },
+      {
+        text: "Problem of double counting can be avoided by",
+        options: [
+          "calculating final goods and services only.",
+          "calculating intermediate goods and services only.",
+          "calculating both final and intermediate goods and services.",
+          "calculating primary, intermediate, and final goods and services in the market."
+        ],
+        correct: 0,
+        explanation: "Pengiraan berganda dalam pengiraan pendapatan negara boleh dielakkan dengan hanya mengira nilai barang akhir (final goods) atau menggunakan kaedah nilai ditambah (value-added method)."
+      },
+      {
+        text: "Circular flow of income in a two-sector economy diagram shows, household makes income through a ________ market and expenditure through a ________ market.",
+        options: [
+          "product; resource",
+          "resource; product",
+          "intermediate goods; services",
+          "money; investment"
+        ],
+        correct: 1,
+        explanation: "Isi rumah membekalkan faktor pengeluaran di pasar sumber (resource/factor market) untuk menerima pendapatan, dan membelanjakan pendapatan tersebut di pasar barang (product market)."
+      },
+      {
+        text: "\"The total market value of all final goods and services in a given period of time by factors of production located within a country\" is a statement that defines the concept of",
+        options: [
+          "total output.",
+          "national income.",
+          "gross domestic product.",
+          "net domestic product."
+        ],
+        correct: 2,
+        explanation: "Definisi tersebut merujuk kepada Keluaran Dalam Negara Kasar (Gross Domestic Product - GDP) kerana ia menekankan pengeluaran oleh faktor di dalam sempadan negara ('located within a country')."
+      },
+      {
+        text: "If Real GDP is RM500 millions and the population is 10 millions, what is the Real GDP per capita?",
+        options: [
+          "RM5,000 millions.",
+          "RM50",
+          "RM500 millions.",
+          "RM2,500 millions."
+        ],
+        correct: 1,
+        explanation: "Formula: KDNK Per Kapita Real = KDNK Real / Jumlah Penduduk. Di sini, RM500 juta / 10 juta penduduk = RM50."
+      },
+      {
+        text: "If the consumption function is C = 250 + 0.75Y and investment, I = RM450, find the equilibrium income in this two-sector economy.",
+        options: [
+          "RM2800.",
+          "RM3600.",
+          "RM7200.",
+          "RM9000."
+        ],
+        correct: 0,
+        explanation: "Jalan Kira: Y = C + I => Y = 250 + 0.75Y + 450 => Y - 0.75Y = 700 => 0.25Y = 700 => Y = 700 / 0.25 = RM2,800."
+      },
+      {
+        text: "Consumption is a function refers to the relationship between consumption level and",
+        options: [
+          "saving level.",
+          "income level.",
+          "investment level.",
+          "production level."
+        ],
+        correct: 1,
+        explanation: "Fungsi penggunaan (consumption function) menunjukkan hubungan antara tahap penggunaan (C) dan tahap pendapatan boleh guna (Y)."
+      },
+      {
+        text: "Investment may decrease due to",
+        options: [
+          "an increase in interest rate.",
+          "an increase in profit.",
+          "an increase in business optimism.",
+          "a decrease in tax rate."
+        ],
+        correct: 0,
+        explanation: "Kadar bunga yang lebih tinggi meningkatkan kos pinjaman bagi pelaburan, sekali gus mengurangkan pelaburan yang dijalankan oleh firma."
+      },
+      {
+        text: "If the marginal propensity to consume is 0.9, then the marginal propensity to save must be",
+        options: [
+          "1.",
+          "1.1.",
+          "0.1.",
+          "0.9."
+        ],
+        correct: 2,
+        explanation: "Oleh kerana MPC + MPS = 1, jika MPC = 0.9, maka MPS = 1 - 0.9 = 0.1."
+      },
+      {
+        text: "National income equilibrium occurs when",
+        options: [
+          "demand equals supply in the product market.",
+          "aggregate demand equals aggregate supply in the product market.",
+          "aggregate expenditures equal aggregate supply in the economy.",
+          "total injections exceed total leakages."
+        ],
+        correct: 2,
+        explanation: "Keseimbangan pendapatan negara dicapai apabila jumlah perbelanjaan agregat (AE) menyamai penawaran agregat (AS / Y), atau suntikan menyamai bocoran."
+      },
+      {
+        text: "Which of the following is a function of money?",
+        options: [
+          "Acceptability.",
+          "Portability.",
+          "Medium of exchange.",
+          "Relatively scarce."
+        ],
+        correct: 2,
+        explanation: "Fungsi wang yang utama adalah sebagai perantara pertukaran (medium of exchange). Kebolehterimaan (acceptability) dan mudah dibawa (portability) merupakan ciri-ciri wang."
+      },
+      {
+        text: "Money must be strong enough to be used, kept for a long time and must endure the wear and tear of many people using it repeatedly. This is the concept of",
+        options: [
+          "Divisibility",
+          "Limited supply",
+          "Durability",
+          "Acceptability"
+        ],
+        correct: 2,
+        explanation: "Ketahanan (durability) merujuk kepada sifat wang fizikal yang tidak mudah rosak atau koyak walaupun digunakan berulang kali."
+      },
+      {
+        text: "Any item issued by the central bank and government declared as a money is called as",
+        options: [
+          "Fiat money.",
+          "Plastic Money.",
+          "Commodity money.",
+          "Bank Money"
+        ],
+        correct: 0,
+        explanation: "Wang fiat (fiat money) ialah wang kertas atau syiling yang diisytiharkan sebagai sah oleh kerajaan tetapi tidak disandarkan kepada sebarang komoditi fizikal."
+      },
+      {
+        text: "In economics terms, what does it mean if something has liquidity?",
+        options: [
+          "The asset can be easily traded for water.",
+          "The asset can be a solid or a gas depending on the temperature",
+          "The asset can be easily used or converted into cash.",
+          "The asset takes a long time to be converted into cash."
+        ],
+        correct: 2,
+        explanation: "Kecairan (liquidity) merujuk kepada kemudahan dan kelajuan sesuatu aset kewangan ditukarkan kepada wang tunai tanpa menjejaskan nilainya."
+      },
+      {
+        text: "The main reason that people hold money 'to buy things' is referred to",
+        options: [
+          "the precautionary motive.",
+          "the profit motive.",
+          "the transactions motive",
+          "the speculative motive."
+        ],
+        correct: 2,
+        explanation: "Motif urus niaga (transaction motive) adalah pegangan wang tunai bagi tujuan membiayai perbelanjaan harian membeli barangan dan perkhidmatan."
+      },
+      {
+        text: "As the number of goods and services increases, the barter system becomes inefficiencies",
+        options: [
+          "because it is harder to get a double coincidence of wants for many goods and services at once.",
+          "because that is easier to get a double coincidence of wants for many goods and services at once.",
+          "because there is a standard measurement of a double coincidence of wants for goods and services.",
+          "Because it is easier to divide the good to a smaller unit."
+        ],
+        correct: 0,
+        explanation: "Dalam sistem barter, pertukaran memerlukan kehendak serentak yang sama (double coincidence of wants). Apabila barangan meningkat, proses pencarian ini menjadi sangat tidak cekap."
+      },
+      {
+        text: "Which of the following may increase the money supply in an economy?",
+        options: [
+          "A decrease in the discount rate.",
+          "An increase in the discount rate.",
+          "An increase in reserve requirement",
+          "Bank Negara Malaysia sells government securities in the open market"
+        ],
+        correct: 0,
+        explanation: "Penurunan kadar diskaun (discount rate) memudahkan bank perdagangan membuat pinjaman daripada bank pusat, sekaligus meningkatkan rizab bank dan bekalan wang dalam ekonomi."
+      },
+      {
+        text: "The speculative motive of demand for money depends mainly on the",
+        options: [
+          "money supply.",
+          "interest rate.",
+          "level of income.",
+          "general price level."
+        ],
+        correct: 1,
+        explanation: "Permintaan wang untuk motif spekulasi bergantung terutamanya kepada kadar bunga (interest rate) secara songsang."
+      },
+      {
+        text: "Bank Negara Malaysia is often considered as a banker's bank because it",
+        options: [
+          "demands more money than what it has.",
+          "has no monopoly power in printing paper money.",
+          "lowers the discount rate to restrict the money supply.",
+          "holds bankers' reserve, provides banks with currency and loans, and clear checks."
+        ],
+        correct: 3,
+        explanation: "Fungsi bank pusat sebagai bank kepada bank perdagangan merangkumi penyimpanan rizab berkanun bank perdagangan, memberi pinjaman terakhir, serta menjelaskan cek."
+      },
+      {
+        text: "Bank Negara Malaysia (BNM) should implement expansionary monetary policy to reduce unemployment by",
+        options: [
+          "increasing interest rate.",
+          "increasing discount rate.",
+          "increasing required reserve ratio.",
+          "buying securities in an open market operation."
+        ],
+        correct: 3,
+        explanation: "Melalui pembelian sekuriti kerajaan di pasaran terbuka (open market operations), BNM menyuntik wang ke dalam pasaran perbankan bagi meningkatkan penawaran wang dan merangsang aktiviti ekonomi."
+      },
+      {
+        text: "A federal budget deficit occurs when",
+        options: [
+          "there is inflation.",
+          "there is deflation.",
+          "federal government purchases exceed net taxes.",
+          "aggregate demand is greater than aggregate supply."
+        ],
+        correct: 2,
+        explanation: "Defisit belanjawan persekutuan berlaku apabila perbelanjaan kerajaan melebihi hasil bersih cukai (G > T)."
+      },
+      {
+        text: "The followings are the sources of government revenue except",
+        options: [
+          "court fines.",
+          "transfer payment.",
+          "corporate income tax.",
+          "loan from the International Monetary Fund (IMF)."
+        ],
+        correct: 1,
+        explanation: "Bayaran pindahan (transfer payment) seperti bantuan tunai/subsidi adalah perbelanjaan kerajaan (spending), bukannya sumber pendapatan hasil."
+      },
+      {
+        text: "The intended goal of expansionary fiscal and monetary policies is",
+        options: [
+          "an increase in the price level.",
+          "an increase in interest rates.",
+          "equal distribution of income.",
+          "an increase in the level of aggregate output."
+        ],
+        correct: 3,
+        explanation: "Dasar fiskal & dasar kewangan berkembang (expansionary) bermatlamat untuk meningkatkan perbelanjaan agregat bagi menaikkan output agregat (KDNK) negara dan mengurangkan pengangguran."
+      },
+      {
+        text: "Which of the following is not a source for an Islamic government?",
+        options: [
+          "Kharaj.",
+          "Jizyah.",
+          "Zakat.",
+          "Gharar."
+        ],
+        correct: 3,
+        explanation: "Gharar (ketidakpastian atau unsur perjudian) dilarang dalam syarak, dan bukan merupakan sumber pendapatan bagi kerajaan Islam."
+      },
+      {
+        text: "Al-kharaj",
+        options: [
+          "refers to movable possessions taken in battle for enemy.",
+          "is imposed on all agricultural land owned by non-Muslims.",
+          "is imposed on the non-Muslim in lieu of guarantee to them by an Islamic state.",
+          "is donated by individual for the use of certain group of Muslims such as orphans and poor."
+        ],
+        correct: 1,
+        explanation: "Al-Kharaj ialah cukai yang dikenakan ke atas semua tanah pertanian yang dimiliki oleh orang bukan Islam di dalam sebuah negara Islam."
+      },
+      {
+        text: "The inflation rate is measured using",
+        options: [
+          "Consumer Price Index (CPI).",
+          "cost of production.",
+          "unemployment.",
+          "interest rate."
+        ],
+        correct: 0,
+        explanation: "Kadar inflasi tahunan diukur berdasarkan peratusan perubahan indeks harga pengguna (Consumer Price Index - CPI)."
+      },
+      {
+        text: "Demand-pull inflation may be caused by",
+        options: [
+          "a fall in per unit cost of production.",
+          "an increase in resource availability.",
+          "an increase in the aggregate demand.",
+          "an increase in the wage rate."
+        ],
+        correct: 2,
+        explanation: "Inflasi tarikan permintaan (demand-pull) berpunca daripada peningkatan perbelanjaan agregat atau permintaan agregat (AD) yang melebihi keupayaan pengeluaran penuh."
+      },
+      {
+        text: "The type of unemployment that occurs during recessions is",
+        options: [
+          "cyclical unemployment.",
+          "frictional unemployment.",
+          "seasonal unemployment.",
+          "structural unemployment."
+        ],
+        correct: 0,
+        explanation: "Pengangguran kitaran (cyclical) berlaku disebabkan oleh kelembapan atau kemelesetan kitaran ekonomi (economic recession) yang membawa kepada kejatuhan permintaan agregat."
+      },
+      {
+        text: "Muaz decides to join the aerospace-UMS program after he completed his diploma program. He is",
+        options: [
+          "a discourage worker.",
+          "considered as unemployed.",
+          "not counted as part of the labour force.",
+          "counted as part of the labour force, but not considered as employed."
+        ],
+        correct: 2,
+        explanation: "Pelajar sepenuh masa seperti Muaz diklasifikasikan sebagai 'di luar tenaga buruh' (not in the labor force)."
+      },
+      {
+        text: "Consider an economy made up of 100 people, 50 of them hold jobs, 10 of them are looking for work, and 15 of them are retired. The unemployment rate is approximately",
+        options: [
+          "20 percent.",
+          "12 percent.",
+          "17 percent.",
+          "10 percent."
+        ],
+        correct: 2,
+        explanation: "Jalan Kira: Tenaga Buruh = Bekerja (50) + Penganggur Mencari Kerja (10) = 60 orang (pesara tidak dikira). Kadar Pengangguran = (10 / 60) * 100% = 16.67% yang dibulatkan kepada 17%."
+      },
+      {
+        text: "The ratio at which nations will exchange goods and services is known as the",
+        options: [
+          "exchange rate",
+          "balance of trade",
+          "discount rate",
+          "terms of trade."
+        ],
+        correct: 3,
+        explanation: "Syarat perdagangan (terms of trade) merujuk kepada nisbah indeks harga eksport berbanding indeks harga import yang mendedahkan kadar pertukaran fizikal barang antara negara."
+      },
+      {
+        text: "What is the meaning of embargo?",
+        options: [
+          "Government restricts the supply of foreign currency in the country.",
+          "Government directly bans items from entering into the country due to political or economic reasons.",
+          "Policy to protect.",
+          "Restriction on the volume of import."
+        ],
+        correct: 1,
+        explanation: "Embargo ialah sekatan fizikal sepenuhnya yang melarang terus pengimportan atau pengeksportan barangan tertentu terhadap sesebuah negara atas faktor politik atau ekonomi."
+      },
+      {
+        text: "Which of the following is true about quota?",
+        options: [
+          "A limit on the quantity of imported products.",
+          "The law that bans trade with another country.",
+          "The ability of imported products to compete with domestic.",
+          "The prices of imported products to domestic consumers."
+        ],
+        correct: 0,
+        explanation: "Kuota ialah sekatan bukan tarif yang menetapkan had kuantiti fizikal maksimum import sesuatu barangan dari luar negara dalam suatu tempoh masa."
+      },
+      {
+        text: "Balance of payments is",
+        options: [
+          "a transaction that supplies foreign currency.",
+          "the identity that illustrates exports and imports.",
+          "a record of payments made by one country to another.",
+          "a periodic statement of all financial transactions between residents of a country and residents of all other countries."
+        ],
+        correct: 3,
+        explanation: "Imbangan Pembayaran (BOP) ialah akaun penyata yang merekodkan segala urus niaga kewangan dan ekonomi antara penduduk sesebuah negara dengan penduduk dari seluruh dunia dalam setahun."
+      },
+      {
+        text: "The flexible or floating exchange rate is determined by the",
+        options: [
+          "price of gold.",
+          "World Bank.",
+          "Bank Negara Malaysia.",
+          "forces of supply and demand"
+        ],
+        correct: 3,
+        explanation: "Sistem kadar pertukaran terapung bebas ditentukan sepenuhnya oleh kuasa pasaran iaitu interaksi penawaran dan permintaan mata wang asing di pasaran."
+      }
+    ];
+
+    // Quiz State Variables
+    let currentIdx = 0;
+    let userAnswers = Array(40).fill(null); // stores index of selected option
+    let flaggedQuestions = Array(40).fill(false); // stores flag boolean
+    let timerInterval = null;
+    let timeLeft = 3600; // 60 minutes in seconds
+    let candidateName = "Calon UiTM";
+
+    // Start Quiz Function
+    function startQuiz() {
+      // Set Candidate Name
+      const nameVal = document.getElementById('candidate-name-input').value.trim();
+      if (nameVal !== "") {
+        candidateName = nameVal;
+      }
+      
+      // Update Certificate names
+      document.getElementById('certificate-name').textContent = candidateName;
+      document.getElementById('certificate-name-updater').value = candidateName;
+
+      // Initialize Web Audio and play quiet music
+      initAudioContext();
+
+      // UI Screens Swap
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('quiz-area').classList.remove('hidden');
+      document.getElementById('sidebar-area').classList.remove('hidden');
+
+      // Set up question and grid dashboards
+      renderGrid();
+      loadQuestion(0);
+
+      // Start Countdown Timer
+      startTimer();
+    }
+
+    // Load active question details
+    function loadQuestion(idx) {
+      currentIdx = idx;
+      
+      // Update badge and text
+      document.getElementById('question-badge').textContent = `SOALAN ${idx + 1}`;
+      document.getElementById('question-text').textContent = questions[idx].text;
+
+      // Update progress bar
+      const progressPercent = ((idx + 1) / 40) * 100;
+      document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+      document.getElementById('progress-text').textContent = `Soalan ${idx + 1} daripada 40`;
+
+      // Render options
+      const container = document.getElementById('options-container');
+      container.innerHTML = "";
+      
+      questions[idx].options.forEach((opt, optIdx) => {
+        const char = String.fromCharCode(65 + optIdx); // A, B, C, D
+        const isSelected = userAnswers[idx] === optIdx;
+        
+        // CSS classes for selection states
+        const activeClass = isSelected 
+          ? "border-uitm-purple bg-purple-50 text-uitm-purple ring-2 ring-purple-600/30 font-bold" 
+          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50";
+
+        const btnHtml = `
+          <button onclick="selectOption(${optIdx})" class="w-full text-left px-5 py-4 rounded-xl border-2 transition-all flex items-center gap-4 ${activeClass}">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${isSelected ? 'bg-uitm-purple text-white' : 'bg-slate-100 text-slate-500'}">${char}</span>
+            <span class="text-sm md:text-base">${opt}</span>
+          </button>
+        `;
+        container.insertAdjacentHTML('beforeend', btnHtml);
+      });
+
+      // Update Flag toggle states
+      const isFlagged = flaggedQuestions[idx];
+      const flagIcon = document.getElementById('flag-icon');
+      const flagText = document.getElementById('flag-text');
+      const flagBtn = document.getElementById('btn-flag');
+
+      if (isFlagged) {
+        flagIcon.textContent = '🚩';
+        flagText.textContent = 'Ditandakan';
+        flagBtn.classList.add('bg-amber-100', 'border-amber-400', 'text-amber-700');
+        flagBtn.classList.remove('bg-slate-50', 'border-slate-200', 'text-slate-700');
+      } else {
+        flagIcon.textContent = '🏳️';
+        flagText.textContent = 'Tanda untuk Semak';
+        flagBtn.classList.remove('bg-amber-100', 'border-amber-400', 'text-amber-700');
+        flagBtn.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-700');
+      }
+
+      // Toggle Prev & Next button visibilities/actions
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      const submitBtn = document.getElementById('btn-submit-quiz');
+
+      if (idx === 0) {
+        prevBtn.disabled = true;
+        prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        prevBtn.disabled = false;
+        prevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+
+      if (idx === 39) {
+        nextBtn.classList.add('hidden');
+        submitBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        submitBtn.classList.add('hidden');
+      }
+
+      // Highlight active in grid dashboard
+      document.querySelectorAll('.grid-node').forEach((node, nodeIdx) => {
+        if (nodeIdx === idx) {
+          node.classList.add('ring-4', 'ring-purple-600', 'scale-110', 'z-10');
+        } else {
+          node.classList.remove('ring-4', 'ring-purple-600', 'scale-110', 'z-10');
+        }
+      });
+    }
+
+    // Select Option Function
+    function selectOption(optIdx) {
+      playClickSound();
+      userAnswers[currentIdx] = optIdx;
+      
+      // Update standard options visual
+      loadQuestion(currentIdx);
+      
+      // Update grid item state
+      updateGridItem(currentIdx);
+    }
+
+    // Toggle Flag state
+    function toggleFlag() {
+      playClickSound();
+      flaggedQuestions[currentIdx] = !flaggedQuestions[currentIdx];
+      
+      // Reload active question to update buttons
+      loadQuestion(currentIdx);
+      
+      // Update grid item state
+      updateGridItem(currentIdx);
+    }
+
+    // Render 1-40 Navigation Grid
+    function renderGrid() {
+      const grid = document.getElementById('grid-container');
+      grid.innerHTML = "";
+
+      questions.forEach((_, idx) => {
+        const gridBtn = `
+          <button onclick="loadQuestion(${idx})" id="grid-node-${idx}" class="grid-node w-10 h-10 rounded-lg text-xs font-bold transition-all flex items-center justify-center border border-slate-300 bg-slate-100 text-slate-700">
+            ${idx + 1}
+          </button>
+        `;
+        grid.insertAdjacentHTML('beforeend', gridBtn);
+        updateGridItem(idx);
+      });
+    }
+
+    // Dynamically update single grid button styles based on answered/flagged states
+    function updateGridItem(idx) {
+      const node = document.getElementById(`grid-node-${idx}`);
+      if (!node) return;
+
+      const isAnswered = userAnswers[idx] !== null;
+      const isFlagged = flaggedQuestions[idx];
+
+      // Remove classes
+      node.className = "grid-node w-full h-10 rounded-lg text-xs font-bold transition-all flex items-center justify-center border";
+
+      if (isFlagged) {
+        // Flagged state takes precedence in dashboard
+        node.classList.add('bg-amber-400', 'border-amber-500', 'text-slate-900', 'hover:bg-amber-300');
+      } else if (isAnswered) {
+        // Answered state
+        node.classList.add('bg-uitm-purple', 'border-uitm-purple', 'text-white', 'hover:bg-uitm-purple-light');
+      } else {
+        // Unanswered state
+        node.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-500', 'hover:bg-slate-100');
+      }
+
+      // Retain highlight logic on active item
+      if (idx === currentIdx) {
+        node.classList.add('ring-4', 'ring-purple-600', 'scale-110', 'z-10');
+      }
+    }
+
+    // Previous Question
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        playClickSound();
+        loadQuestion(currentIdx - 1);
+      }
+    }
+
+    // Next Question
+    function nextQuestion() {
+      if (currentIdx < 39) {
+        playClickSound();
+        loadQuestion(currentIdx + 1);
+      }
+    }
+
+    // Timer Countdown function
+    function startTimer() {
+      timeLeft = 3600; // reset
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        
+        const mins = Math.floor(timeLeft / 60);
+        const secs = timeLeft % 60;
+        
+        const formattedTime = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        const display = document.getElementById('timer-display');
+        display.textContent = formattedTime;
+
+        // Visual warning for low time
+        if (timeLeft <= 600) { // Less than 10 mins
+          const timerBox = document.getElementById('timer-box');
+          timerBox.classList.remove('border-amber-400');
+          timerBox.classList.add('border-red-600', 'bg-red-50', 'text-red-700', 'animate-pulse');
+        }
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          submitQuiz(true); // Forced submission when time is up
+        }
+      }, 1000);
+    }
+
+    // Show confirmation modal
+    function showConfirmSubmit() {
+      playClickSound();
+      const unansweredCount = userAnswers.filter(ans => ans === null).length;
+      
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      const modalIcon = document.getElementById('modal-icon');
+      const modalActionBtn = document.getElementById('modal-btn-action');
+
+      modalIcon.textContent = unansweredCount > 0 ? '⚠️' : '🎯';
+      modalTitle.textContent = unansweredCount > 0 ? "Belum Selesai!" : "Hantar Jawapan?";
+      modalBody.innerHTML = unansweredCount > 0 
+        ? `Terdapat <strong>${unansweredCount} soalan</strong> yang masih belum dijawab. Adakah anda pasti mahu menghantar jawapan sekarang?`
+        : "Tahniah! Semua soalan telah dijawab. Bersedia untuk melihat keputusan anda?";
+
+      modalActionBtn.onclick = () => {
+        closeModal();
+        submitQuiz(false);
+      };
+
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    // Close Confirmation Modal
+    function closeModal() {
+      playClickSound();
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    // Forced/Standard Submit logic
+    function submitQuiz(isForcedByTimer = false) {
+      clearInterval(timerInterval);
+      
+      // Stop background ambient loop
+      if (bgTimeoutId) clearTimeout(bgTimeoutId);
+
+      // Play success audio celebration
+      playSuccessChime();
+
+      // Calculation of Score
+      let score = 0;
+      questions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correct) {
+          score++;
+        }
+      });
+
+      const percentage = Math.round((score / 40) * 100);
+
+      // Grade classification matching typical UiTM grading system
+      let grade = "F";
+      let title = "Sila Cuba Lagi!";
+      let textColorClass = "text-red-500";
+      
+      if (percentage >= 80) {
+        grade = "A+";
+        title = "Sangat Cemerlang!";
+        textColorClass = "text-emerald-600";
+      } else if (percentage >= 75) {
+        grade = "A";
+        title = "Cemerlang!";
+        textColorClass = "text-emerald-500";
+      } else if (percentage >= 70) {
+        grade = "A-";
+        title = "Sangat Baik!";
+        textColorClass = "text-teal-600";
+      } else if (percentage >= 65) {
+        grade = "B+";
+        title = "Baik!";
+        textColorClass = "text-blue-600";
+      } else if (percentage >= 60) {
+        grade = "B";
+        title = "Memuaskan!";
+        textColorClass = "text-slate-700";
+      } else if (percentage >= 50) {
+        grade = "C+";
+        title = "Lulus!";
+        textColorClass = "text-slate-600";
+      } else if (percentage >= 40) {
+        grade = "D";
+        title = "Lulus Bersyarat!";
+        textColorClass = "text-amber-600";
+      } else {
+        grade = "F";
+        title = "Gagal!";
+        textColorClass = "text-red-600";
+      }
+
+      // Set Up values on Screen
+      document.getElementById('final-score-num').textContent = score;
+      document.getElementById('final-grade-text').textContent = grade;
+      document.getElementById('final-achievement-title').textContent = title;
+      document.getElementById('final-percent-text').textContent = `Peratusan: ${percentage}%`;
+
+      // Certificate parameters update
+      document.getElementById('cert-score').textContent = `${score} / 40`;
+      document.getElementById('cert-percent').textContent = `${percentage}%`;
+      document.getElementById('cert-grade').textContent = grade;
+      document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ms-MY', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      // Show Results screen and hide standard interactive layout
+      document.getElementById('quiz-area').classList.add('hidden');
+      document.getElementById('sidebar-area').classList.add('hidden');
+      document.getElementById('results-screen').classList.remove('hidden');
+
+      // Populate review section
+      generateReviewSection();
+    }
+
+    // Dynamic Live Sijil Name Updates
+    function updateCertificateName(name) {
+      const nameTarget = document.getElementById('certificate-name');
+      nameTarget.textContent = name.trim() === "" ? "CALON UITM" : name.toUpperCase();
+    }
+
+    // Build out Review Cards dynamically
+    function generateReviewSection() {
+      const container = document.getElementById('review-cards-container');
+      container.innerHTML = "";
+
+      questions.forEach((q, idx) => {
+        const userAnswerIdx = userAnswers[idx];
+        const isCorrect = userAnswerIdx === q.correct;
+
+        // Custom styling blocks for card
+        const cardBorderClass = isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-red-200 bg-red-50/20';
+        const badgeClass = isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800';
+        const badgeText = isCorrect ? 'BETUL' : 'SALAH';
+
+        // Map out choices A, B, C, D visually
+        let choicesHtml = "";
+        q.options.forEach((opt, optIdx) => {
+          const char = String.fromCharCode(65 + optIdx);
+          let choiceStyleClass = "border-slate-200 bg-white text-slate-700";
+
+          if (optIdx === q.correct) {
+            choiceStyleClass = "border-emerald-500 bg-emerald-100 text-emerald-900 font-bold";
+          } else if (optIdx === userAnswerIdx) {
+            choiceStyleClass = "border-red-400 bg-red-100 text-red-900 font-bold";
+          }
+
+          choicesHtml += `
+            <div class="px-4 py-3 rounded-lg border-2 flex items-center gap-3 text-sm ${choiceStyleClass}">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold bg-slate-200/50">${char}</span>
+              <span>${opt}</span>
+            </div>
+          `;
+        });
+
+        const cardHtml = `
+          <div class="review-card bg-white rounded-2xl border-2 p-6 shadow-sm space-y-4 transition ${cardBorderClass}" data-correct="${isCorrect}">
+            <div class="flex justify-between items-center flex-wrap gap-2">
+              <span class="text-xs font-extrabold tracking-wider text-slate-400 uppercase">SOALAN ${idx + 1}</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-black ${badgeClass}">${badgeText}</span>
+            </div>
+            
+            <h4 class="font-bold text-slate-900 leading-relaxed text-base">${q.text}</h4>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${choicesHtml}
+            </div>
+
+            <!-- Answer Solution/Explanation Block -->
+            <div class="mt-4 p-4 rounded-xl bg-slate-100/80 border border-slate-200 text-sm space-y-1.5">
+              <span class="font-bold text-uitm-purple flex items-center gap-1.5">
+                <span>💡</span> Jalan Kira & Penerangan:
+              </span>
+              <p class="text-slate-600 font-medium">${q.explanation}</p>
+            </div>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', cardHtml);
+      });
+    }
+
+    // Filter review section questions (All or Wrong only)
+    function filterReview(type) {
+      playClickSound();
+      const btnAll = document.getElementById('btn-filter-all');
+      const btnWrong = document.getElementById('btn-filter-wrong');
+      const cards = document.querySelectorAll('.review-card');
+
+      if (type === 'all') {
+        btnAll.className = "px-4 py-2 rounded-xl text-sm font-bold bg-uitm-purple text-white transition";
+        btnWrong.className = "px-4 py-2 rounded-xl text-sm font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition";
+        cards.forEach(card => card.classList.remove('hidden'));
+      } else {
+        btnWrong.className = "px-4 py-2 rounded-xl text-sm font-bold bg-uitm-purple text-white transition";
+        btnAll.className = "px-4 py-2 rounded-xl text-sm font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition";
+        cards.forEach(card => {
+          if (card.getAttribute('data-correct') === 'true') {
+            card.classList.add('hidden');
+          } else {
+            card.classList.remove('hidden');
+          }
+        });
+      }
+    }
+  </script>
+</body>
+</html>
